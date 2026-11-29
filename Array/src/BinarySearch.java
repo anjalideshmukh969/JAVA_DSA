@@ -335,27 +335,38 @@
 //    }
 //}
 //Q12 -  find a position of an element in sorted arr of infinite numbers
+//    Exponential Search (also called Range Doubling or Galloping Search) + Binary Search.
 public class BinarySearch {
     public static void main(String[] args) {
-        int[] arr = {2, 3, 7, 10, 11, 11, 25};
-        int target = 9;System.out.println(lowerBound(arr,target));
+        int[] arr = {2, 3, 5, 7, 9, 12, 15, 18, 21, 25,26,27,29,31};
+        int target = 18;
+        System.out.print(searchRange(arr,target));
     }
-    static int lowerBound(int[] arr, int target) {
-
+    static int searchRange(int[] arr, int target){
         int start = 0;
-        int end = arr.length-1;
-        int ans = arr.length;
+        int end = 1;
+        // Find the search range
+        while(target>arr[end]){
 
+            int newStart = end+1; //new start
+            end = end + (end-start +1)*2; //change the end,double the size of search range
+            start = newStart;
+        }
+        return binarySearch( arr, target,start , end);
+    }
+    static int binarySearch(int[] arr, int target, int start , int end){
+        //binary search
         while(start<=end){
             int mid = start + (end-start)/2;
 
-            if(arr[mid] >= target){
-                ans = mid;
+            if(arr[mid] == target){
+                return mid;
+            }else if(arr[mid] > target){
                 end = mid-1;
             }else{
                 start = mid+1;
             }
         }
-        return ans;
+        return -1;
     }
 }
