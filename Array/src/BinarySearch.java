@@ -124,9 +124,49 @@
 //public class BinarySearch {
 //    public static void main(String[] args) {
 //        int[] arr = {2,4,4,4,4,7,9};
-//        int tar = 4;
+//        int target = 3;
+//        System.out.println( "First Occurrence: " + firstOccurrence (arr,target));
+//        System.out.println( "last Occurrence: " + lastOccurrence (arr,target));
 //    }
-//    static int allOccurrences(int[] arr,int tar){
+//    static int firstOccurrence(int[] arr,int target){
+//
+//        int start = 0;
+//        int end = arr.length-1;
+//        int ans = -1;
+//
+//        while(start<=end){
+//            int mid = start+(end-start)/2;
+//
+//            if(arr[mid]==target){
+//                ans = mid;
+//                end = mid-1;
+//            }else if(arr[mid]<target){
+//                start = mid+1;
+//            }else{
+//                end = mid-1;
+//            }
+//        }
+//        return ans;
+//    }
+//
+//
+//    static int lastOccurrence(int[] arr, int target){
+//        int start = 0;
+//        int end = arr.length-1;
+//        int ans = -1;
+//        while(start<=end){
+//            int mid = start+(end-start)/2;
+//
+//            if(arr[mid]==target){
+//                ans = mid;
+//                start = mid +1;
+//            }else if(arr[mid]<target){
+//                start = mid+1;
+//            }else{
+//                end = mid-1;
+//            }
+//        }
+//        return ans;
 //
 //    }
 //}
@@ -217,4 +257,105 @@
 //        return ans;
 //    }
 //}
-// Q9-
+// Q9-lC(744) smallest letter greater than the target...same as ceiling just the condition will change from <= to < bcz here we've to find greater elm only
+//public class BinarySearch {
+//    public static void main(String[] args) {
+//        char[] letters = {'c', 'f', 'j'};
+//        char target = 'f';
+//        System.out.print(smallerLetter(letters,target));
+//    }
+//    static char smallerLetter(char[] letters , char target){
+//        int start = 0;
+//        int end = letters.length-1;
+//        int ans = 0;
+//
+//        while(start<=end){
+//            int mid = start +(end-start)/2;
+//
+//            if(letters[mid] >target){
+//                ans = mid;
+//                end = mid-1;
+//            }else{
+//                start = mid +1;
+//            }
+//        }
+//        return letters[ans];
+//    }
+//}
+//Q10 gfg lower bound - The lower bound of a number is  the smallest index where the element is greater than or equal to the given number.
+//If all the elements in the given array are smaller than the target, the lower bound will be the length of the array.
+//public class BinarySearch {
+//    public static void main(String[] args) {
+//        int[] arr = {2, 3, 7, 10, 11, 11, 25};
+//        int target = 9;System.out.println(lowerBound(arr,target));
+//    }
+//    static int lowerBound(int[] arr, int target) {
+//
+//        int start = 0;
+//        int end = arr.length-1;
+//        int ans = arr.length;
+//
+//        while(start<=end){
+//            int mid = start + (end-start)/2;
+//
+//            if(arr[mid] >= target){
+//                ans = mid;
+//                end = mid-1;
+//            }else{
+//                start = mid+1;
+//            }
+//        }
+//        return ans;
+//    }
+//}
+//Q11 upper bound - he smallest index  where the element is greater than the  target.
+//public class BinarySearch {
+//    public static void main(String[] args) {
+//        int[] arr = {2, 3, 7, 10, 11, 11, 25};
+//        int target = 11;
+//        System.out.println(upperBound(arr,target));
+//    }
+//    static int upperBound(int[] arr, int target) {
+//
+//        int start = 0;
+//        int end = arr.length-1;
+//        int ans = arr.length;
+//
+//        while(start<=end){
+//            int mid = start + (end-start)/2;
+//
+//            if(arr[mid] > target){
+//                ans = mid;
+//                end = mid-1;
+//            }else{
+//                start = mid+1;
+//            }
+//        }
+//        return ans;
+//    }
+//}
+//Q12 -  find a position of an element in sorted arr of infinite numbers
+public class BinarySearch {
+    public static void main(String[] args) {
+        int[] arr = {2, 3, 7, 10, 11, 11, 25};
+        int target = 9;System.out.println(lowerBound(arr,target));
+    }
+    static int lowerBound(int[] arr, int target) {
+
+        int start = 0;
+        int end = arr.length-1;
+        int ans = arr.length;
+
+        while(start<=end){
+            int mid = start + (end-start)/2;
+
+            if(arr[mid] >= target){
+                ans = mid;
+                end = mid-1;
+            }else{
+                start = mid+1;
+            }
+        }
+        return ans;
+    }
+}
