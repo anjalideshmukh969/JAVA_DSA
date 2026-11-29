@@ -4,7 +4,6 @@
 //        int[] arr = {10,20,30,40,50,60,70};
 //        int target = 40;
 //        System.out.println(search(arr,target));
-//
 //    }
 //    static int search(int[] arr, int target){
 //        int start = 0;
@@ -27,9 +26,9 @@
 //    public static void main(String[] args) {
 //        int[] arr = {90, 70, 50, 30, 10};
 //        int target = 30;
-//        System.out.print(orderArgnostic(arr,target));
+//        System.out.print(orderAgnostic(arr,target));
 //    }
-//    static int orderArgnostic(int[] arr, int target){
+//    static int orderAgnostic(int[] arr, int target){
 //        int start = 0;
 //        int end = arr.length-1;
 //        boolean isAsc = arr[start]<arr[end];
@@ -121,13 +120,11 @@
 //- Last occurrence → Search right (start = mid + 1).
 //Time: O(log n) | Space: O(1).
 
-
 //Q5 Count allOccurrences of a target
 //public class BinarySearch {
 //    public static void main(String[] args) {
 //        int[] arr = {2,4,4,4,4,7,9};
 //        int tar = 4;
-//
 //    }
 //    static int allOccurrences(int[] arr,int tar){
 //
@@ -139,7 +136,7 @@
 //        int[] arr = {1,3,5,6,8,11};
 //        int target = 4;
 //        System.out.print(searchInserting(arr,target ));
-//       // We are NOT actually inserting the target into the array. We are only finding the index where it should be inserted.
+// // We are NOT actually inserting the target into the array. We are only finding the index where it should be inserted.
 //    }
 //    static int searchInserting(int[] arr,int target){
 //        if(arr.length == 0){
@@ -162,15 +159,62 @@
 //        return start; // If not found, start is the correct insertion index
 //    }
 //}
-//Q7 - FIND floor of an element- Floor = greatest elem smaller than or equal to target.
-public class BinarySearch {
-    public static void main(String[] args) {
-        int[] arr = {2,4,4,4,4,7,9};
-        int tar = 4;
-
-    }
-    static int allOccurrences(int[] arr,int tar){
-
-
-    }
-}
+//Q7 - Ceiling: find the index of The smallest element that is greater than or equal to the target.
+//public class BinarySearch {
+//    public static void main(String[] args) {
+//        int[] arr = {1,2,3,5,8,9};
+//        int tar = 4;
+//        System.out.print(ceiling(arr,tar));
+//
+//    }
+//    //approach-If arr[mid] >= target, we have found a possible ceiling. Store it in ans and search on the left for a smaller valid value.
+//    //If arr[mid] < target, search on the right.
+//
+//    static int ceiling(int[] arr,int tar){
+//        int start = 0;
+//        int end = arr.length-1;
+//        int ans = -1;
+//
+//        while(start<=end){
+//            int mid = start +(end-start)/2;
+//
+//            if(arr[mid] >=tar){ //>= already handles both cases: == and >
+//                ans = mid; //ans = mid stores the index, IF WE WANT TO FIND ceiling of target elem then ans=arr[mid]..it will give no.
+//                end = mid-1;  //Because the current element is a valid ceiling, but we want to find a smaller valid element. So we search on the left
+//            }else {
+//                start = mid+1;
+//            }
+//        }
+//        return ans;
+//    }
+//}
+//Q8 - FLOOR(Find the index of the greatest element that is smaller than or equal to (<=) the target.)- The greatest element which is smaller or equal to target element
+//public class BinarySearch {
+//    public static void main(String[] args) {
+//        int[] arr = {1,3,5,7,8,11};
+//        int target = 12;
+//        System.out.print(floor(arr,target));
+//    }
+//  //approach-If arr[mid] <= target, we have found a possible floor. Store it in ans and search on the right for a bigger valid value.If arr[mid] > target, search on the left.
+//  //If arr[mid] > target, search on the left.
+//    static int floor(int[] arr,int target ) {
+//        int start = 0;
+//        int end = arr.length-1;
+//        int ans = -1;
+//
+//        while(start<=end){
+//            int mid = start + (end-start)/2;
+//
+//            if(arr[mid] <= target){
+//                ans = mid; //ans = mid stores the index, IF WE WANT TO FIND floor of target elem then ans=arr[mid]..it will give no.
+//                start = mid+1;
+//            }else{
+//                end= mid-1;
+//
+//            }
+//
+//        }
+//        return ans;
+//    }
+//}
+// Q9-
