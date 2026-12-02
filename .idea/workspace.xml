@@ -2,8 +2,11 @@
 <project version="4">
   <component name="ChangeListManager">
     <list default="true" id="3742ed64-6f4e-47c4-9d91-91455bc70419" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/leetcode/src/lc33.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/modules.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/modules.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Array/src/BinarySearch.java" beforeDir="false" afterPath="$PROJECT_DIR$/Array/src/BinarySearch.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Array/src/array2D.java" beforeDir="false" afterPath="$PROJECT_DIR$/Array/src/array2D.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -43,6 +46,7 @@
     "Application.functionp.executor": "Run",
     "Application.lc1295.executor": "Run",
     "Application.lc1672.executor": "Run",
+    "Application.lc33.executor": "Run",
     "Application.lc35.executor": "Run",
     "Application.linearSearch.executor": "Run",
     "Application.patterns.executor": "Run",
@@ -56,7 +60,7 @@
     "git-widget-placeholder": "main",
     "kotlin-language-version-configured": "true",
     "nodejs_package_manager_path": "npm",
-    "onboarding.tips.debug.path": "C:/Users/ASUS/IdeaProjects/DSA/leetcode/src/Main.java"
+    "onboarding.tips.debug.path": "C:/Users/ASUS/IdeaProjects/DSA/Strings/src/Main.java"
   }
 }]]></component>
   <component name="SharedIndexes">

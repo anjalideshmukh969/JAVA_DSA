@@ -336,37 +336,63 @@
 //}
 //Q12 -  find a position of an element in sorted arr of infinite numbers
 //    Exponential Search (also called Range Doubling or Galloping Search) + Binary Search.
-public class BinarySearch {
-    public static void main(String[] args) {
-        int[] arr = {2, 3, 5, 7, 9, 12, 15, 18, 21, 25,26,27,29,31};
-        int target = 18;
-        System.out.print(searchRange(arr,target));
-    }
-    static int searchRange(int[] arr, int target){
-        int start = 0;
-        int end = 1;
-        // Find the search range
-        while(target>arr[end]){
-
-            int newStart = end+1; //new start
-            end = end + (end-start +1)*2; //change the end,double the size of search range
-            start = newStart;
-        }
-        return binarySearch( arr, target,start , end);
-    }
-    static int binarySearch(int[] arr, int target, int start , int end){
-        //binary search
-        while(start<=end){
-            int mid = start + (end-start)/2;
-
-            if(arr[mid] == target){
-                return mid;
-            }else if(arr[mid] > target){
-                end = mid-1;
-            }else{
-                start = mid+1;
-            }
-        }
-        return -1;
-    }
-}
+//public class BinarySearch {
+//    public static void main(String[] args) {
+//        int[] arr = {2, 3, 5, 7, 9, 12, 15, 18, 21, 25,26,27,29,31};
+//        int target = 18;
+//        System.out.print(searchRange(arr,target));
+//    }
+//    static int searchRange(int[] arr, int target){
+//        int start = 0;
+//        int end = 1;
+//        // Find the search range
+//        while(target>arr[end]){
+//
+//            int newStart = end+1; //new start
+//            end = end + (end-start +1)*2; //change the end,double the size of search range
+//            start = newStart;
+//        }
+//        return binarySearch( arr, target,start , end);
+//    }
+//    static int binarySearch(int[] arr, int target, int start , int end){
+//        //binary search
+//        while(start<=end){
+//            int mid = start + (end-start)/2;
+//
+//            if(arr[mid] == target){
+//                return mid;
+//            }else if(arr[mid] > target){
+//                end = mid-1;
+//            }else{
+//                start = mid+1;
+//            }
+//        }
+//        return -1;
+//    }
+//}
+//Q13- Peak index in a Mountain Array - mountain means increasing and then decreasing..middle elem is target
+//public class BinarySearch {
+//    public static void main(String[] args) {
+//        int [] arr = {1,2,3,4,9,8,7,6};
+//        System.out.print(findPeakElement(arr));
+//
+//    }
+//    public static int findPeakElement(int[] arr) {
+//        int start = 0;
+//        int end = arr.length-1;
+//
+//        while(start<end){ //using < instead of <=  ,Because when low == high, we have reached one remaining index. That index is our peak, so the loop stops.
+//            int mid = start + (end-start)/2;
+//
+//            if(arr[mid] > arr[mid+1]){ //we are in desc slope.
+//                end = mid;
+//            }else{
+//                start = mid+1;
+//
+//            }
+//        }
+//        return start; //// When start == end, we have found a peak index
+//    }
+//}
+//Q14 -//search in rotate ar-lc33 see
+//Q15-
